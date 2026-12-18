@@ -237,7 +237,9 @@ def summarize_judge_scores(
     # === Output Binned CSV ===
     # Formats the CSV dynamically based on the bins array
     bin_pairs = []
-    assert fixed_bins is not None, "If using dynamic bins, adapt the output logic to match."
+    if fixed_bins is None:
+        # All dynamic bin lists start at zero and use the same step.
+        fixed_bins = max((entry["bins"] for entry in binned.values()), key=len, default=[])
     for b_start, b_end in fixed_bins:
         label = f"{int(b_start)}-{int(b_end)}"
         bin_pairs.append((f"TT[{label}]", f"IF[{label}]"))
